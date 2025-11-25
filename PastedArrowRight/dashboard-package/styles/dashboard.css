@@ -1,0 +1,109 @@
+/* Virdix Dashboard Design Tokens - Add these to your main CSS file */
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  --card: 0 0% 98%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 214 20% 95%;
+  --primary: 220 96% 54%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 214 20% 90%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 214 20% 92%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 214 18% 94%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 214 32% 75%;
+  --ring: 220 96% 54%;
+  --radius: .5rem;
+  
+  /* Border colors - raw H S% L% values */
+  --primary-border: 220 96% 54%;
+  --secondary-border: 214 20% 90%;
+  --accent-border: 214 18% 94%;
+  --destructive-border: 0 84% 60%;
+}
+
+/* DARK MODE */
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+  --background: 222 47% 11%;
+  --foreground: 0 0% 98%;
+  --border: 215 25% 27%;
+  --card: 222 47% 13%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 215 25% 16%;
+  --primary: 220 96% 54%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 222 30% 20%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 222 25% 19%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 222 25% 18%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 215 25% 40%;
+  --ring: 220 96% 54%;
+  
+  /* Border colors - raw H S% L% values */
+  --primary-border: 220 96% 54%;
+  --secondary-border: 222 30% 20%;
+  --accent-border: 222 25% 18%;
+  --destructive-border: 0 84% 60%;
+}
+
+/* Hover Elevation Utilities */
+@layer utilities {
+  .hover-elevate {
+    position: relative;
+  }
+  
+  .hover-elevate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--elevate-1);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  
+  .hover-elevate:hover::before {
+    opacity: 1;
+  }
+  
+  .active-elevate-2 {
+    position: relative;
+  }
+  
+  .active-elevate-2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--elevate-2);
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+  }
+  
+  .active-elevate-2:active::after {
+    opacity: 1;
+  }
+}

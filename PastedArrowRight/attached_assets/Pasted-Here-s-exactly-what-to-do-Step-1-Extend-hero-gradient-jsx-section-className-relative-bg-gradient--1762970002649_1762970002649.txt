@@ -1,0 +1,79 @@
+Here's exactly what to do:
+Step 1: Extend hero gradient
+jsx<section className="relative bg-gradient-to-b from-white via-slate-50 to-slate-100 pb-48">
+  {/* Your hero content */}
+  <h1>Family court is hard. Verdix makes it simple.</h1>
+  {/* Buttons, social proof, etc. */}
+</section>
+Step 2: Overlap the cards
+jsx<section className="relative bg-gradient-to-b from-slate-100 to-white pt-0">
+  <div className="max-w-7xl mx-auto px-8">
+    
+    {/* This headline gets pushed down to give cards space to overlap */}
+    <div className="pt-32">
+      <h2 className="text-5xl font-bold text-center mb-4">
+        The better way to file
+      </h2>
+      <p className="text-xl text-slate-600 text-center mb-20">
+        Stop waiting for lawyers. Stop guessing at forms. Start filing with confidence.
+      </p>
+    </div>
+
+    {/* Cards overlap the hero - negative margin pulls them up */}
+    <div className="grid grid-cols-2 gap-8 -mt-96">
+      {/* Your 4 gradient icon cards */}
+      {/* They'll now float in the gradient zone */}
+    </div>
+  </div>
+</section>
+```
+
+**Visual result:**
+```
+┌──────────────────────────────────────┐
+│         HERO SECTION                 │
+│  Family court is hard...             │
+│  [Buttons] [Social Proof]            │
+│                                      │
+│  (gradient: white → slate-50 → 100) │
+│                                      │
+│         ┌─────────┐  ┌─────────┐    │ ← Cards floating in gradient
+│         │  ⚡     │  │   $     │    │
+│         │Start   │  │Pay once │    │
+│         └─────────┘  └─────────┘    │
+└─────────┼─────────┼──┼─────────┼────┘
+          │  ⚡     │  │   $     │
+          │ filing  │  │ file    │
+          └─────────┘  └─────────┘
+          ┌─────────┐  ┌─────────┐
+          │  📄     │  │   ✓     │
+          │Document │  │Walk in  │
+          └─────────┘  └─────────┘
+
+    The better way to file ← This headline is now below cards
+    Stop waiting for lawyers...
+
+(background continues: slate-100 → white)
+
+Additional Premium Touches:
+1. Add subtle texture/noise to background
+cssbackground-image: 
+  linear-gradient(to bottom, #ffffff, #f8fafc, #f1f5f9),
+  url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+background-blend-mode: multiply;
+opacity: 0.03; /* Very subtle texture */
+2. Add radial gradient glow behind cards
+jsx<div className="absolute inset-0 bg-radial-gradient opacity-50" 
+     style={{
+       background: 'radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 50%)'
+     }}
+/>
+3. Subtle shadow on the section itself
+jsx<section className="relative shadow-inner">
+  {/* Creates a very subtle depth to the whole section */}
+</section>
+
+The Absolute Minimum Fix (If You're Rushed):
+Just do this right now:
+jsx{/* Add this between your two sections */}
+<div className="h-24 bg-gradient-to-b from-white to-slate-50" />

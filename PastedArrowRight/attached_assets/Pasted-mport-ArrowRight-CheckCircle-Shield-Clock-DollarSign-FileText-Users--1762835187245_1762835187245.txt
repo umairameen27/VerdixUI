@@ -1,0 +1,822 @@
+mport { 
+  ArrowRight, 
+  CheckCircle, 
+  Shield, 
+  Clock, 
+  DollarSign, 
+  FileText, 
+  Users, 
+  Star,
+  ChevronDown,
+  ChevronRight,
+  Sparkles,
+  Heart,
+  Scale,
+  AlertCircle
+} from 'lucide-react';
+
+const VerdixHomepage = () => {
+  const [openFaq, setOpenFaq] = useState(null);
+
+  const features = [
+    {
+      icon: FileText,
+      title: "Court-Ready Documents",
+      description: "Generate professionally formatted declarations and forms that meet court requirements."
+    },
+    {
+      icon: Shield,
+      title: "Step-by-Step Guidance",
+      description: "Answer simple questions in plain English. We handle the legal complexity."
+    },
+    {
+      icon: Clock,
+      title: "Save Months of Time",
+      description: "Complete what takes lawyers weeks in just 20-30 minutes."
+    },
+    {
+      icon: DollarSign,
+      title: "Affordable for Everyone",
+      description: "Access professional-quality legal help for a fraction of attorney costs."
+    }
+  ];
+
+  const caseTypes = [
+    { name: "Custody & Visitation", description: "Create parenting plans and custody agreements" },
+    { name: "Child Support", description: "Calculate and request appropriate support" },
+    { name: "Divorce & Separation", description: "File dissolution or legal separation paperwork" },
+    { name: "Restraining Orders", description: "Get protection from domestic violence" },
+    { name: "Property Division", description: "Divide assets and debts fairly" },
+    { name: "Modifications", description: "Update existing court orders" }
+  ];
+
+  const testimonials = [
+    {
+      name: "Sarah M.",
+      location: "Orange County, CA",
+      text: "I couldn't afford a $5,000 retainer. Verdix helped me prepare my custody papers for a fraction of the cost. The judge accepted everything I filed.",
+      case: "Custody Case"
+    },
+    {
+      name: "Michael T.",
+      location: "Los Angeles, CA",
+      text: "As a dad fighting for custody, I felt lost. Verdix walked me through every step. I got 50/50 custody of my daughters.",
+      case: "Joint Custody"
+    },
+    {
+      name: "Jennifer K.",
+      location: "San Diego, CA",
+      text: "I was terrified to go to court alone. Verdix made me feel confident and prepared. The process was so much clearer than I expected.",
+      case: "Divorce Filing"
+    }
+  ];
+
+  const stats = [
+    { number: "10,000+", label: "Families Helped" },
+    { number: "95%", label: "Court Acceptance Rate" },
+    { number: "$4,800", label: "Average Savings vs. Attorney" },
+    { number: "30 min", label: "Average Completion Time" }
+  ];
+
+  const faqs = [
+    {
+      q: "Is Verdix a replacement for an attorney?",
+      a: "No. Verdix is a document preparation service that helps you represent yourself in family court. We don't provide legal advice or represent you in court. However, for straightforward cases, many people successfully represent themselves with properly prepared documents. We recommend consulting an attorney if your case is complex or contested."
+    },
+    {
+      q: "How much does Verdix cost?",
+      a: "Pricing varies by service. Most document preparation packages range from $99-$399, compared to $3,000-$10,000+ for attorney representation. We show exact pricing before you start, with no hidden fees."
+    },
+    {
+      q: "Will the court accept documents prepared by Verdix?",
+      a: "Yes. We use official court forms and follow legal formatting requirements for California courts. Our documents are accepted at the same rate as attorney-prepared documents. We've helped thousands of people successfully file their paperwork."
+    },
+    {
+      q: "What if I make a mistake?",
+      a: "Our guided interview process includes validation and error-checking. If you realize you made a mistake after filing, we can help you prepare corrected documents or amendments. Most courts allow corrections, especially when caught early."
+    },
+    {
+      q: "How long does it take?",
+      a: "Most people complete their questionnaire in 20-40 minutes. You can save your progress and come back anytime. Once complete, you'll have your documents immediately - ready to print, sign, and file."
+    },
+    {
+      q: "What counties/states do you support?",
+      a: "We currently support all 58 California counties with county-specific forms and filing instructions. We're actively expanding to additional states. Check back soon or contact us about your state."
+    },
+    {
+      q: "What if my case is complicated?",
+      a: "Verdix works well for most standard family law situations. If your case involves significant assets, complex custody disputes, domestic violence, or other complications, we recommend consulting with an attorney. We can still help you prepare initial documents to save attorney time and costs."
+    },
+    {
+      q: "Is my information secure?",
+      a: "Absolutely. We use bank-level encryption to protect your data. Your information is stored securely and never shared with third parties. You can delete your account and data at any time."
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="border-b border-slate-200 bg-white sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <div className="flex items-center gap-3">
+                {/* Replace src with your logo: import logo from './assets/verdix-logo.png' */}
+                <img 
+                  src="/verdix-logo.png" 
+                  alt="Verdix Logo" 
+                  className="h-8 w-auto"
+                />
+              </div>
+            </div>
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#how-it-works" className="text-slate-600 hover:text-slate-900 font-medium">How It Works</a>
+              <a href="#case-types" className="text-slate-600 hover:text-slate-900 font-medium">Case Types</a>
+              <a href="#pricing" className="text-slate-600 hover:text-slate-900 font-medium">Pricing</a>
+              <a href="#faq" className="text-slate-600 hover:text-slate-900 font-medium">FAQ</a>
+            </div>
+            <div className="flex items-center gap-4">
+              <button className="text-slate-600 hover:text-slate-900 font-medium">
+                Sign In
+              </button>
+              <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                Start My Filing
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-slate-50 -z-10"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                <Sparkles size={16} />
+                Now Available in All California Counties
+              </div>
+              
+              <h1 className="text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+                Family court is hard. Verdix makes it simple.
+              </h1>
+              
+              <p className="text-xl text-slate-600 mb-4 leading-relaxed">
+                We turn your answers into court-ready documents — no lawyer, no confusion, just results.
+              </p>
+              
+              <p className="text-lg text-slate-500 mb-8 italic">
+                You don't need to understand the law — Verdix does the heavy lifting.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors flex items-center justify-center gap-2 shadow-lg">
+                  Start My Filing
+                  <ArrowRight size={20} />
+                </button>
+                <button className="border-2 border-slate-300 hover:border-slate-400 text-slate-700 px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
+                  Watch How It Works
+                </button>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle size={20} className="text-green-600" />
+                  <span className="text-slate-700 font-medium">Built for parents. Approved by courts.</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                  ))}
+                  <span className="text-sm text-slate-600 ml-2">Trusted by 10,000+ families</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="bg-white rounded-2xl shadow-2xl p-8 border border-slate-200">
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                      1
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">Answer Simple Questions</h3>
+                      <p className="text-slate-600 text-sm">Tell us about your situation in plain English</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                      2
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">We Build Your Documents</h3>
+                      <p className="text-slate-600 text-sm">Professional declarations and court forms ready to file</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold flex-shrink-0">
+                      3
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 mb-1">File With Confidence</h3>
+                      <p className="text-slate-600 text-sm">Step-by-step filing instructions for your courthouse</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-8 border-t border-slate-200">
+                  <div className="mb-4">
+                    <div className="text-xs text-slate-500 uppercase font-semibold mb-1">Typical cost with Verdix</div>
+                    <div className="text-3xl font-bold text-green-600">$199</div>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm">
+                    <span className="text-slate-600">vs. Average attorney:</span>
+                    <span className="text-lg font-semibold text-slate-400 line-through">$5,000+</span>
+                    <span className="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Save 96%</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating trust badge */}
+              <div className="absolute -bottom-6 -right-6 bg-white rounded-xl shadow-lg p-4 border border-slate-200">
+                <div className="flex items-center gap-2 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-sm text-slate-900 font-semibold">Trusted by 10,000+ families</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="bg-blue-600 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl lg:text-5xl font-bold text-white mb-2">
+                  {stat.number}
+                </div>
+                <div className="text-blue-100 font-medium">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why People Choose Verdix */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              <CheckCircle size={16} />
+              Created by legal experts, trusted by California families
+            </div>
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              Your court forms, automatically generated and ready to file
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              Going through family court is hard enough. We make the paperwork part easy.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="text-center">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 mb-4">
+                  <feature.icon size={32} />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-slate-600">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Types */}
+      <section id="case-types" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              We Handle All Family Law Cases
+            </h2>
+            <p className="text-xl text-slate-600">
+              From custody to support to divorce - we've got you covered.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {caseTypes.map((type, index) => (
+              <div 
+                key={index}
+                className="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-lg transition-shadow cursor-pointer group"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    {type.name}
+                  </h3>
+                  <ChevronRight size={20} className="text-slate-400 group-hover:text-blue-600 transition-colors" />
+                </div>
+                <p className="text-slate-600 text-sm mb-4">
+                  {type.description}
+                </p>
+                <button className="text-blue-600 font-semibold text-sm hover:text-blue-700 flex items-center gap-1">
+                  Learn more
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-flex items-center gap-2">
+              Start My Filing
+              <ArrowRight size={20} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              Simple. Professional. Affordable.
+            </h2>
+            <p className="text-xl text-slate-600">
+              Get court-ready documents in three easy steps.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-12 relative">
+            {/* Connecting line - hidden on mobile */}
+            <div className="hidden lg:block absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-blue-200 -z-10"></div>
+
+            <div className="relative">
+              <div className="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto shadow-lg">
+                1
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">
+                Answer Questions
+              </h3>
+              <p className="text-slate-600 text-center mb-6">
+                We ask simple questions about your case in plain English. No legal jargon. Most people finish in 20-30 minutes.
+              </p>
+              <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                <p className="text-sm text-slate-600 italic">
+                  "Where do the children currently live?"<br/>
+                  "What schedule would work best for your family?"
+                </p>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto shadow-lg">
+                2
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">
+                We Generate Documents
+              </h3>
+              <p className="text-slate-600 text-center mb-6">
+                Our AI builds professional declarations and fills out all required court forms. Everything formatted correctly for your county.
+              </p>
+              <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <FileText size={16} className="text-blue-600" />
+                  <span className="text-sm font-semibold text-slate-900">FL-300: Declaration</span>
+                </div>
+                <div className="flex items-center gap-2 mb-2">
+                  <FileText size={16} className="text-blue-600" />
+                  <span className="text-sm font-semibold text-slate-900">FL-320: Child Custody</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <FileText size={16} className="text-blue-600" />
+                  <span className="text-sm font-semibold text-slate-900">+ All Required Forms</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold mb-6 mx-auto shadow-lg">
+                3
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">
+                File & Serve
+              </h3>
+              <p className="text-slate-600 text-center mb-6">
+                Print your documents, sign them, and file at your courthouse. We provide step-by-step instructions specific to your county.
+              </p>
+              <div className="bg-green-50 rounded-lg p-4 border border-green-200">
+                <div className="flex items-center gap-2 text-green-700">
+                  <CheckCircle size={16} />
+                  <span className="text-sm font-semibold">Filing fee: $435-$450</span>
+                </div>
+                <p className="text-xs text-slate-600 mt-2">
+                  Fee waiver available if you qualify (we help with this too)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 text-center">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors inline-flex items-center gap-2 shadow-lg">
+              Start Your 2-Minute Questionnaire
+              <ArrowRight size={20} />
+            </button>
+            <p className="text-sm text-slate-500 mt-4">
+              Most people complete their forms in under 30 minutes
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              Real Stories from Real Families
+            </h2>
+            <p className="text-xl text-slate-600">
+              Join thousands who've successfully navigated family court with Verdix.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-white rounded-xl p-6 shadow-lg border border-slate-200">
+                <div className="flex items-center gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-slate-700 mb-6 italic">
+                  "{testimonial.text}"
+                </p>
+                <div className="pt-4 border-t border-slate-200">
+                  <p className="font-semibold text-slate-900">{testimonial.name}</p>
+                  <p className="text-sm text-slate-600">{testimonial.location}</p>
+                  <p className="text-xs text-blue-600 mt-1">{testimonial.case}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust & Safety */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl font-bold text-slate-900 mb-6">
+                Your Privacy and Security Matter
+              </h2>
+              <p className="text-lg text-slate-600 mb-8">
+                We understand you're sharing sensitive information during a difficult time. Your trust is everything to us.
+              </p>
+
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                    <Shield size={24} className="text-blue-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 mb-1">Bank-Level Encryption</h3>
+                    <p className="text-slate-600">Your data is encrypted end-to-end. Only you can access your information.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                    <Heart size={24} className="text-blue-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 mb-1">Built for Families in Crisis</h3>
+                    <p className="text-slate-600">We designed every screen with empathy, clarity, and your peace of mind.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                    <Users size={24} className="text-blue-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 mb-1">Real Human Support</h3>
+                    <p className="text-slate-600">Questions? Our support team is here to help you navigate the process.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl p-8 border border-slate-200">
+              <div className="space-y-6">
+                <div className="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 className="font-bold text-slate-900 mb-2">We're Not a Law Firm</h4>
+                  <p className="text-sm text-slate-600">
+                    Verdix is a document preparation service. We don't provide legal advice or represent you in court. For complex cases, we recommend consulting an attorney.
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 className="font-bold text-slate-900 mb-2">Court-Approved Forms</h4>
+                  <p className="text-sm text-slate-600">
+                    We use official Judicial Council forms. Our documents are accepted at the same rate as attorney-prepared documents.
+                  </p>
+                </div>
+
+                <div className="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 className="font-bold text-slate-900 mb-2">You're in Control</h4>
+                  <p className="text-sm text-slate-600">
+                    Every decision about your case is yours to make. We're here to organize your information and prepare proper paperwork.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              Transparent, Affordable Pricing
+            </h2>
+            <p className="text-xl text-slate-600">
+              Pay only for what you need. No hourly billing. No surprises.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {/* Basic */}
+            <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-slate-200">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">Single Issue</h3>
+                <div className="text-5xl font-bold text-slate-900 mb-2">$199</div>
+                <p className="text-slate-600">One-time payment</p>
+              </div>
+              
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">One issue (custody, support, etc.)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">All required court forms</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Professional declaration</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Filing instructions</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Email support</span>
+                </li>
+              </ul>
+
+              <button className="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-lg font-semibold transition-colors">
+                Get Started
+              </button>
+            </div>
+
+            {/* Complete - Featured */}
+            <div className="bg-blue-600 rounded-2xl p-8 shadow-2xl border-2 border-blue-700 relative transform lg:scale-105">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-slate-900 px-4 py-1 rounded-full text-sm font-bold">
+                MOST POPULAR
+              </div>
+              
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-white mb-2">Complete Case</h3>
+                <div className="text-5xl font-bold text-white mb-2">$399</div>
+                <p className="text-blue-100">One-time payment</p>
+              </div>
+              
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-white">All family law issues</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-white">Unlimited documents</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-white">Full case support</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-white">Response documents</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-white">Modifications & updates</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-white">Priority support</span>
+                </li>
+              </ul>
+
+              <button className="w-full bg-white hover:bg-slate-50 text-blue-600 py-3 rounded-lg font-semibold transition-colors">
+                Get Started
+              </button>
+            </div>
+
+            {/* Response */}
+            <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-slate-200">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">Response Only</h3>
+                <div className="text-5xl font-bold text-slate-900 mb-2">$149</div>
+                <p className="text-slate-600">One-time payment</p>
+              </div>
+              
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Response to one filing</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">All response forms</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Response declaration</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Deadline calculator</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-600">Email support</span>
+                </li>
+              </ul>
+
+              <button className="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-lg font-semibold transition-colors">
+                Get Started
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="text-slate-600 mb-2">
+              Compare: Average attorney retainer is <span className="font-bold text-slate-900">$5,000-$10,000</span>
+            </p>
+            <p className="text-sm text-slate-500">
+              Court filing fees ($435-$450) are separate and paid directly to the court
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xl text-slate-600">
+              Everything you need to know about using Verdix
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <div 
+                key={index}
+                className="bg-slate-50 rounded-lg border border-slate-200 overflow-hidden"
+              >
+                <button
+                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-100 transition-colors"
+                >
+                  <span className="font-semibold text-slate-900 pr-4">{faq.q}</span>
+                  <ChevronDown 
+                    size={20} 
+                    className={`text-slate-600 flex-shrink-0 transition-transform ${
+                      openFaq === index ? 'transform rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {openFaq === index && (
+                  <div className="px-6 pb-4">
+                    <p className="text-slate-600 leading-relaxed">{faq.a}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
+            Ready to Move Forward?
+          </h2>
+          <p className="text-xl text-blue-100 mb-4 max-w-2xl mx-auto">
+            Join thousands of families who've successfully navigated family court with Verdix.
+          </p>
+          <p className="text-lg text-blue-200 mb-8 italic">
+            No lawyer, no confusion, just results.
+          </p>
+          
+          <button className="bg-white hover:bg-slate-50 text-blue-600 px-12 py-4 rounded-lg font-bold text-lg transition-colors inline-flex items-center gap-2 shadow-xl mb-6">
+            Start My Filing Today
+            <ArrowRight size={24} />
+          </button>
+
+          <p className="text-blue-100 text-sm">
+            ✓ 2-minute start • ✓ No credit card required • ✓ Money-back guarantee
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-300 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <img 
+                  src="/verdix-logo.png" 
+                  alt="Verdix Logo" 
+                  className="h-6 w-auto brightness-0 invert"
+                />
+              </div>
+              <p className="text-sm text-slate-400">
+                Making family court accessible and affordable for everyone.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-white mb-4">Product</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-white">How It Works</a></li>
+                <li><a href="#" className="hover:text-white">Case Types</a></li>
+                <li><a href="#" className="hover:text-white">Pricing</a></li>
+                <li><a href="#" className="hover:text-white">Success Stories</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-white mb-4">Resources</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-white">FAQ</a></li>
+                <li><a href="#" className="hover:text-white">Help Center</a></li>
+                <li><a href="#" className="hover:text-white">Blog</a></li>
+                <li><a href="#" className="hover:text-white">Legal Resources</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-white mb-4">Company</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#" className="hover:text-white">About Us</a></li>
+                <li><a href="#" className="hover:text-white">Contact</a></li>
+                <li><a href="#" className="hover:text-white">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-white">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-slate-800 text-center text-sm text-slate-400">
+            <p className="mb-2">
+              © 2024 Verdix. All rights reserved.
+            </p>
+            <p className="text-xs">
+              Verdix is not a law firm and does not provide legal advice. We are a document preparation service. 
+              Communications between you and Verdix are not protected by attorney-client privilege.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default VerdixHomepage;
